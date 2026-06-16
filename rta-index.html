@@ -1,0 +1,711 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #F4F7F9; color: #0D2A47; }
+  :root {
+    --navy: #0D2A47;
+    --teal: #028090;
+    --mint: #02C39A;
+    --gold: #F4A623;
+    --offwhite: #F4F7F9;
+    --lightgray: #D8E4EC;
+    --midgray: #6B8299;
+    --white: #ffffff;
+    --danger: #C0392B;
+    --warn: #E67E22;
+    --success: #028090;
+  }
+
+  /* NAV */
+  .nav { background: var(--navy); padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 52px; }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo-badge { background: var(--teal); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 4px; letter-spacing: 1px; }
+  .nav-logo-text { color: #fff; font-size: 14px; font-weight: 600; }
+  .nav-links { display: flex; gap: 4px; }
+  .nav-links a { color: var(--lightgray); font-size: 12px; padding: 6px 10px; border-radius: 4px; text-decoration: none; cursor: pointer; }
+  .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.12); color: #fff; }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .nav-search { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 4px 12px 4px 8px; color: #fff; font-size: 12px; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .nav-search span { color: var(--lightgray); }
+  .lang-toggle { background: transparent; border: 1px solid rgba(255,255,255,0.25); color: var(--lightgray); font-size: 11px; padding: 4px 8px; border-radius: 4px; cursor: pointer; }
+  .alert-banner { background: var(--gold); color: var(--navy); font-size: 12px; font-weight: 600; padding: 7px 24px; display: flex; align-items: center; justify-content: space-between; }
+  .alert-banner-right { display: flex; align-items: center; gap: 16px; font-weight: 400; }
+  .alert-link { color: var(--navy); text-decoration: underline; cursor: pointer; }
+
+  /* HERO */
+  .hero { background: var(--navy); padding: 28px 24px 24px; position: relative; overflow: hidden; }
+  .hero-bg-circle { position: absolute; border-radius: 50%; background: rgba(2,128,144,0.12); pointer-events: none; }
+  .hero-eyebrow { color: var(--mint); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  .hero-headline { color: #fff; font-size: 22px; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
+  .hero-sub { color: var(--lightgray); font-size: 13px; line-height: 1.6; max-width: 520px; margin-bottom: 20px; }
+  .hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-primary { background: var(--teal); color: #fff; border: none; padding: 9px 18px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .btn-primary:hover { background: #026d7a; }
+  .btn-outline { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.35); padding: 9px 18px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .btn-outline:hover { background: rgba(255,255,255,0.08); }
+  .hero-stats { display: flex; gap: 24px; margin-top: 22px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); flex-wrap: wrap; }
+  .hero-stat { text-align: center; }
+  .hero-stat-num { color: var(--gold); font-size: 22px; font-weight: 700; line-height: 1; }
+  .hero-stat-label { color: var(--lightgray); font-size: 11px; margin-top: 3px; }
+
+  /* PERSONA TABS */
+  .persona-bar { background: var(--white); border-bottom: 1px solid var(--lightgray); padding: 0 24px; display: flex; gap: 0; overflow-x: auto; }
+  .persona-tab { display: flex; align-items: center; gap: 8px; padding: 12px 18px; cursor: pointer; border-bottom: 3px solid transparent; font-size: 13px; color: var(--midgray); white-space: nowrap; transition: all 0.15s; }
+  .persona-tab:hover { color: var(--teal); }
+  .persona-tab.active { color: var(--teal); border-bottom-color: var(--teal); font-weight: 600; }
+  .persona-avatar { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; flex-shrink: 0; }
+
+  /* MAIN LAYOUT */
+  .main { display: grid; grid-template-columns: 1fr 320px; gap: 16px; padding: 20px 24px; }
+
+  /* MAP PANEL */
+  .map-panel { background: var(--white); border-radius: 10px; border: 1px solid var(--lightgray); overflow: hidden; }
+  .map-toolbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--lightgray); }
+  .map-toolbar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .filter-chip { background: var(--offwhite); border: 1px solid var(--lightgray); border-radius: 20px; padding: 4px 12px; font-size: 12px; color: var(--navy); cursor: pointer; display: flex; align-items: center; gap: 4px; }
+  .filter-chip.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .filter-chip:hover:not(.active) { border-color: var(--teal); color: var(--teal); }
+  .map-toolbar-right { display: flex; gap: 6px; }
+  .icon-btn { background: var(--offwhite); border: 1px solid var(--lightgray); border-radius: 6px; padding: 5px 8px; cursor: pointer; font-size: 13px; color: var(--midgray); }
+  .icon-btn:hover { color: var(--teal); border-color: var(--teal); }
+  .map-area { position: relative; background: #E8F0F5; height: 340px; overflow: hidden; }
+  .map-grid { position: absolute; inset: 0; opacity: 0.3; }
+  .road-h { position: absolute; background: #fff; height: 2px; width: 100%; }
+  .road-v { position: absolute; background: #fff; width: 2px; height: 100%; }
+  .road-major { background: #b0c4d8; height: 4px; }
+  .map-label { position: absolute; font-size: 10px; color: var(--midgray); font-weight: 600; pointer-events: none; }
+  .map-pin { position: absolute; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
+  .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid #fff; }
+  .pin-label { font-size: 9px; font-weight: 700; color: var(--navy); background: rgba(255,255,255,0.9); padding: 1px 5px; border-radius: 3px; margin-top: 2px; white-space: nowrap; }
+  .pin-active { background: var(--teal); }
+  .pin-construction { background: var(--warn); }
+  .pin-planned { background: var(--midgray); }
+  .pin-complete { background: var(--mint); }
+  .map-tooltip { position: absolute; background: var(--navy); color: #fff; font-size: 11px; padding: 8px 12px; border-radius: 6px; min-width: 160px; pointer-events: none; z-index: 10; display: none; }
+  .map-tooltip.show { display: block; }
+  .map-tooltip-title { font-weight: 700; margin-bottom: 4px; }
+  .map-tooltip-row { display: flex; justify-content: space-between; gap: 12px; }
+  .map-legend { display: flex; align-items: center; gap: 16px; padding: 10px 16px; border-top: 1px solid var(--lightgray); background: var(--offwhite); flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--midgray); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  /* RIGHT SIDEBAR */
+  .sidebar { display: flex; flex-direction: column; gap: 14px; }
+
+  /* SPEND CARD */
+  .card { background: var(--white); border-radius: 10px; border: 1px solid var(--lightgray); padding: 16px; }
+  .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .card-title { font-size: 13px; font-weight: 700; color: var(--navy); }
+  .card-badge { background: var(--mint); color: var(--navy); font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+  .spend-big { font-size: 26px; font-weight: 700; color: var(--teal); }
+  .spend-sub { font-size: 11px; color: var(--midgray); margin-bottom: 10px; }
+  .progress-bar-wrap { margin-bottom: 10px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 3px; }
+  .progress-label span:first-child { color: var(--midgray); }
+  .progress-label span:last-child { font-weight: 600; color: var(--navy); }
+  .progress-track { background: var(--lightgray); border-radius: 4px; height: 7px; }
+  .progress-fill { height: 7px; border-radius: 4px; }
+  .spend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .spend-stat { background: var(--offwhite); border-radius: 6px; padding: 8px; text-align: center; }
+  .spend-stat-num { font-size: 16px; font-weight: 700; color: var(--navy); }
+  .spend-stat-lbl { font-size: 10px; color: var(--midgray); }
+
+  /* PROJECT LIST */
+  .project-search { display: flex; align-items: center; gap: 8px; background: var(--offwhite); border: 1px solid var(--lightgray); border-radius: 6px; padding: 6px 10px; margin-bottom: 12px; }
+  .project-search input { border: none; background: transparent; font-size: 12px; color: var(--navy); flex: 1; outline: none; }
+  .project-item { border: 1px solid var(--lightgray); border-radius: 8px; padding: 12px; margin-bottom: 8px; cursor: pointer; transition: border-color 0.15s; }
+  .project-item:hover { border-color: var(--teal); }
+  .project-item.selected { border-color: var(--teal); background: #f0fafc; }
+  .project-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .project-name { font-size: 13px; font-weight: 600; color: var(--navy); line-height: 1.3; }
+  .status-pill { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
+  .status-active { background: #FEF3E2; color: #7D4700; }
+  .status-design { background: #E8F4FD; color: #0A4A73; }
+  .status-planned { background: #F0F0F0; color: #555; }
+  .status-complete { background: #E0F8F2; color: #015C45; }
+  .project-meta { display: flex; gap: 12px; margin-top: 6px; font-size: 11px; color: var(--midgray); flex-wrap: wrap; }
+  .project-meta span { display: flex; align-items: center; gap: 3px; }
+  .project-progress { margin-top: 8px; }
+  .proj-bar { height: 4px; background: var(--lightgray); border-radius: 2px; }
+  .proj-fill { height: 4px; border-radius: 2px; background: var(--teal); }
+
+  /* ALERTS */
+  .alert-item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--lightgray); }
+  .alert-item:last-child { border-bottom: none; }
+  .alert-icon { width: 30px; height: 30px; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; }
+  .alert-icon.meeting { background: #E8F4FD; color: #185FA5; }
+  .alert-icon.update { background: #E0F8F2; color: #0F6E56; }
+  .alert-icon.comment { background: #FEF3E2; color: #7D4700; }
+  .alert-text { font-size: 12px; color: var(--navy); line-height: 1.4; }
+  .alert-time { font-size: 11px; color: var(--midgray); margin-top: 2px; }
+
+  /* PROJECT DETAIL DRAWER */
+  .drawer { display: none; position: fixed; top: 0; right: 0; width: 380px; height: 100vh; background: var(--white); border-left: 1px solid var(--lightgray); z-index: 200; overflow-y: auto; box-shadow: -4px 0 20px rgba(13,42,71,0.12); }
+  .drawer.open { display: block; }
+  .drawer-header { background: var(--navy); padding: 20px; }
+  .drawer-back { color: var(--lightgray); font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 4px; margin-bottom: 10px; }
+  .drawer-title { color: #fff; font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .drawer-sub { color: var(--lightgray); font-size: 12px; }
+  .drawer-body { padding: 20px; }
+  .drawer-section { margin-bottom: 20px; }
+  .drawer-section-title { font-size: 11px; font-weight: 700; color: var(--midgray); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+  .timeline-step { display: flex; gap: 12px; margin-bottom: 12px; }
+  .timeline-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; margin-top: 3px; }
+  .timeline-dot.done { background: var(--mint); }
+  .timeline-dot.active { background: var(--teal); }
+  .timeline-dot.future { background: var(--lightgray); }
+  .timeline-content { font-size: 12px; }
+  .timeline-label { font-weight: 600; color: var(--navy); }
+  .timeline-date { color: var(--midgray); margin-top: 1px; }
+  .disruption-box { background: #FEF3E2; border: 1px solid #F4A623; border-radius: 6px; padding: 10px 12px; font-size: 12px; color: #7D4700; margin-bottom: 8px; }
+  .disruption-box strong { display: block; margin-bottom: 3px; }
+  .comment-box { background: var(--offwhite); border: 1px solid var(--lightgray); border-radius: 6px; padding: 10px 12px; }
+  .comment-input { width: 100%; border: 1px solid var(--lightgray); border-radius: 6px; padding: 8px; font-size: 12px; resize: none; margin-top: 8px; font-family: inherit; }
+  .btn-submit { background: var(--teal); color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; margin-top: 8px; }
+
+  /* SUBSCRIBE */
+  .subscribe-bar { background: var(--teal); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .subscribe-text { color: #fff; font-size: 13px; font-weight: 600; }
+  .subscribe-sub { color: rgba(255,255,255,0.75); font-size: 11px; }
+  .subscribe-input-wrap { display: flex; gap: 6px; }
+  .subscribe-input { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; padding: 7px 12px; color: #fff; font-size: 12px; width: 200px; }
+  .subscribe-input::placeholder { color: rgba(255,255,255,0.6); }
+  .btn-sub { background: var(--gold); color: var(--navy); border: none; padding: 7px 16px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+  /* AI CHATBOT FAB */
+  .fab { position: fixed; bottom: 24px; right: 24px; background: var(--navy); color: #fff; width: 50px; height: 50px; border-radius: 50%; border: 3px solid var(--teal); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 20px; box-shadow: 0 4px 16px rgba(13,42,71,0.3); z-index: 100; }
+  .fab-tooltip { position: fixed; bottom: 82px; right: 16px; background: var(--navy); color: #fff; font-size: 11px; padding: 6px 12px; border-radius: 6px; white-space: nowrap; z-index: 100; pointer-events: none; }
+
+  /* OVERLAY */
+  .overlay { display: none; position: fixed; inset: 0; background: rgba(13,42,71,0.35); z-index: 150; }
+  .overlay.show { display: block; }
+</style>
+
+<div id="app" style="font-family: Calibri, 'Segoe UI', Arial, sans-serif; position: relative; min-height: 800px;">
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo">
+      <div style="width:32px;height:32px;background:var(--teal);border-radius:6px;display:flex;align-items:center;justify-content:center;">
+        <i class="ti ti-route" style="color:#fff;font-size:18px;" aria-hidden="true"></i>
+      </div>
+      <div>
+        <div class="nav-logo-text">RTA Next</div>
+        <div style="color:var(--gold);font-size:9px;letter-spacing:1px;">REGIONAL TRANSIT AUTHORITY</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a class="active" href="#">Dashboard</a>
+      <a href="#">Projects</a>
+      <a href="#">Financials</a>
+      <a href="#">Meetings</a>
+      <a href="#">Get Involved</a>
+      <a href="#">News</a>
+    </div>
+    <div class="nav-right">
+      <div class="nav-search">
+        <i class="ti ti-search" style="font-size:13px;" aria-hidden="true"></i>
+        <span>Search projects, roads...</span>
+      </div>
+      <button class="lang-toggle">EN / ES</button>
+    </div>
+  </nav>
+
+  <!-- ALERT BANNER -->
+  <div class="alert-banner">
+    <span>📣 <strong>New:</strong> RTA Next 20-year plan approved March 2026 — $2.67B in regional transportation improvements</span>
+    <div class="alert-banner-right">
+      <a class="alert-link" href="#">View Plan Summary</a>
+      <a class="alert-link" href="#">CART Meeting — July 15 →</a>
+      <span style="cursor:pointer;opacity:0.6;" onclick="this.parentElement.parentElement.style.display='none'">✕</span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg-circle" style="width:320px;height:320px;top:-120px;right:-60px;"></div>
+    <div class="hero-bg-circle" style="width:180px;height:180px;bottom:-80px;left:30%;"></div>
+    <div class="hero-eyebrow">Your Tax Dollars at Work</div>
+    <div class="hero-headline">Pima County Transportation<br>Accountability Dashboard</div>
+    <div class="hero-sub">Real-time project status, spending data, and community updates for every improvement funded by the voter-approved RTA Next half-cent sales tax.</div>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="openDrawer('speedway')">
+        <i class="ti ti-map-pin" aria-hidden="true"></i> Find Projects Near Me
+      </button>
+      <button class="btn-outline" onclick="document.getElementById('commentSection').scrollIntoView({behavior:'smooth'})">
+        <i class="ti ti-message" aria-hidden="true"></i> Share Feedback
+      </button>
+      <button class="btn-outline">
+        <i class="ti ti-file-text" aria-hidden="true"></i> View Full Plan
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">$2.67B</div><div class="hero-stat-label">Total Plan Value</div></div>
+      <div class="hero-stat"><div class="hero-stat-num" id="proj-count">31</div><div class="hero-stat-label">Active Projects</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">1,052</div><div class="hero-stat-label">Prior Plan Completions</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">$412M</div><div class="hero-stat-label">Committed This Period</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">20 yrs</div><div class="hero-stat-label">Plan Duration</div></div>
+    </div>
+  </div>
+
+  <!-- PERSONA TABS -->
+  <div class="persona-bar">
+    <div class="persona-tab active" onclick="setPersona(this,'all')" data-persona="all">
+      <div class="persona-avatar" style="background:var(--teal);">
+        <i class="ti ti-users" style="font-size:13px;" aria-hidden="true"></i>
+      </div>
+      All Residents
+    </div>
+    <div class="persona-tab" onclick="setPersona(this,'commuter')" data-persona="commuter">
+      <div class="persona-avatar" style="background:#028090;">M</div>
+      Maria — Neighbor
+    </div>
+    <div class="persona-tab" onclick="setPersona(this,'cart')" data-persona="cart">
+      <div class="persona-avatar" style="background:var(--navy);">J</div>
+      James — CART Member
+    </div>
+    <div class="persona-tab" onclick="setPersona(this,'spanish')" data-persona="spanish">
+      <div class="persona-avatar" style="background:var(--mint);color:var(--navy);">R</div>
+      Rosa — Commuter
+    </div>
+    <div class="persona-tab" onclick="setPersona(this,'biz')" data-persona="biz">
+      <div class="persona-avatar" style="background:var(--gold);color:var(--navy);">D</div>
+      David — Business
+    </div>
+  </div>
+
+  <!-- PERSONA CONTEXT BAR -->
+  <div id="persona-context" style="display:none;background:#E8F4FD;border-bottom:1px solid #B5D4F4;padding:8px 24px;font-size:12px;color:#0A4A73;display:flex;align-items:center;gap:10px;">
+    <i class="ti ti-info-circle" aria-hidden="true"></i>
+    <span id="persona-msg"></span>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <!-- LEFT: MAP + PROJECT LIST -->
+    <div>
+      <!-- Map Panel -->
+      <div class="map-panel" style="margin-bottom:16px;">
+        <div class="map-toolbar">
+          <div class="map-toolbar-left">
+            <span style="font-size:12px;font-weight:700;color:var(--navy);margin-right:4px;">Filter:</span>
+            <div class="filter-chip active" onclick="filterMap(this,'all')">All</div>
+            <div class="filter-chip" onclick="filterMap(this,'active')" style="color:var(--warn);border-color:var(--warn);">
+              <span style="width:8px;height:8px;background:var(--warn);border-radius:50%;display:inline-block;"></span> Under Construction
+            </div>
+            <div class="filter-chip" onclick="filterMap(this,'design')" style="color:#185FA5;">
+              <span style="width:8px;height:8px;background:#185FA5;border-radius:50%;display:inline-block;"></span> In Design
+            </div>
+            <div class="filter-chip" onclick="filterMap(this,'planned')">
+              <span style="width:8px;height:8px;background:var(--midgray);border-radius:50%;display:inline-block;"></span> Planned
+            </div>
+            <div class="filter-chip" onclick="filterMap(this,'complete')" style="color:#085041;">
+              <span style="width:8px;height:8px;background:var(--mint);border-radius:50%;display:inline-block;"></span> Complete
+            </div>
+          </div>
+          <div class="map-toolbar-right">
+            <button class="icon-btn" title="Zoom in"><i class="ti ti-plus" aria-hidden="true"></i></button>
+            <button class="icon-btn" title="Zoom out"><i class="ti ti-minus" aria-hidden="true"></i></button>
+            <button class="icon-btn" title="Satellite view"><i class="ti ti-layers" aria-hidden="true"></i></button>
+            <button class="icon-btn" title="My location"><i class="ti ti-current-location" aria-hidden="true"></i></button>
+          </div>
+        </div>
+
+        <!-- MAP AREA -->
+        <div class="map-area" id="mapArea">
+          <!-- Simulated street grid -->
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,#dce8f0 0%,#e8f0f5 100%);"></div>
+          <!-- Major roads -->
+          <div style="position:absolute;background:#c5d8e5;height:5px;width:100%;top:28%;"></div>
+          <div style="position:absolute;background:#c5d8e5;height:5px;width:100%;top:55%;"></div>
+          <div style="position:absolute;background:#c5d8e5;height:5px;width:100%;top:75%;"></div>
+          <div style="position:absolute;background:#c5d8e5;width:5px;height:100%;left:20%;"></div>
+          <div style="position:absolute;background:#c5d8e5;width:5px;height:100%;left:50%;"></div>
+          <div style="position:absolute;background:#c5d8e5;width:5px;height:100%;left:75%;"></div>
+          <!-- Minor roads -->
+          <div style="position:absolute;background:#d8e8f0;height:2px;width:100%;top:15%;"></div>
+          <div style="position:absolute;background:#d8e8f0;height:2px;width:100%;top:42%;"></div>
+          <div style="position:absolute;background:#d8e8f0;height:2px;width:100%;top:65%;"></div>
+          <div style="position:absolute;background:#d8e8f0;height:2px;width:100%;top:88%;"></div>
+          <div style="position:absolute;background:#d8e8f0;width:2px;height:100%;left:35%;"></div>
+          <div style="position:absolute;background:#d8e8f0;width:2px;height:100%;left:62%;"></div>
+          <div style="position:absolute;background:#d8e8f0;width:2px;height:100%;left:88%;"></div>
+
+          <!-- Road labels -->
+          <div class="map-label" style="top:24%;left:2%;">Speedway Blvd</div>
+          <div class="map-label" style="top:51%;left:2%;">22nd Street</div>
+          <div class="map-label" style="top:71%;left:2%;">Ajo Way</div>
+          <div class="map-label" style="top:2%;left:18%;">Oracle Rd</div>
+          <div class="map-label" style="top:2%;left:48%;">Tucson Blvd</div>
+          <div class="map-label" style="top:2%;left:73%;">Houghton Rd</div>
+
+          <!-- Project pins -->
+          <div class="map-pin" style="left:14%;top:24%;" onclick="openDrawer('speedway')" id="pin-speedway">
+            <div class="pin-dot pin-active" title="Speedway Blvd Widening"></div>
+            <div class="pin-label">Speedway</div>
+          </div>
+          <div class="map-pin" style="left:42%;top:24%;" onclick="openDrawer('speedway')">
+            <div class="pin-dot pin-active"></div>
+            <div class="pin-label">Speedway E.</div>
+          </div>
+          <div class="map-pin" style="left:26%;top:51%;" onclick="openDrawer('22nd')">
+            <div class="pin-dot pin-construction"></div>
+            <div class="pin-label">22nd St</div>
+          </div>
+          <div class="map-pin" style="left:55%;top:51%;" onclick="openDrawer('22nd')">
+            <div class="pin-dot pin-construction"></div>
+            <div class="pin-label">22nd Bridge</div>
+          </div>
+          <div class="map-pin" style="left:70%;top:35%;" onclick="openDrawer('houghton')">
+            <div class="pin-dot pin-design"></div>
+            <div class="pin-label">Houghton Rd</div>
+          </div>
+          <div class="map-pin" style="left:18%;top:71%;" onclick="openDrawer('ajo')">
+            <div class="pin-dot pin-planned"></div>
+            <div class="pin-label">Ajo Way</div>
+          </div>
+          <div class="map-pin" style="left:48%;top:71%;" onclick="openDrawer('silverbell')">
+            <div class="pin-dot pin-complete"></div>
+            <div class="pin-label">Silverbell Ph.1</div>
+          </div>
+          <div class="map-pin" style="left:62%;top:80%;" onclick="openDrawer('silverbell')">
+            <div class="pin-dot pin-complete"></div>
+            <div class="pin-label">Silverbell Ph.2</div>
+          </div>
+          <div class="map-pin" style="left:85%;top:55%;" onclick="openDrawer('houghton')">
+            <div class="pin-dot pin-design"></div>
+            <div class="pin-label">Kolb Rd</div>
+          </div>
+
+          <!-- Map attribution -->
+          <div style="position:absolute;bottom:6px;right:8px;font-size:9px;color:var(--midgray);background:rgba(255,255,255,0.8);padding:2px 6px;border-radius:3px;">Pima County GIS · ArcGIS</div>
+
+          <!-- Tooltip -->
+          <div class="map-tooltip" id="mapTooltip">
+            <div class="map-tooltip-title" id="ttTitle">Speedway Blvd Widening</div>
+            <div class="map-tooltip-row"><span>Status</span><span style="color:var(--gold);">Under Construction</span></div>
+            <div class="map-tooltip-row"><span>Budget</span><span>$28.4M</span></div>
+            <div class="map-tooltip-row"><span>Complete</span><span>Q3 2026</span></div>
+          </div>
+        </div>
+
+        <div class="map-legend">
+          <span style="font-size:11px;font-weight:700;color:var(--midgray);margin-right:4px;">Legend:</span>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--warn);"></div>Under Construction</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#185FA5;"></div>In Design</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--midgray);"></div>Planned</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--mint);"></div>Complete</div>
+          <div style="margin-left:auto;font-size:11px;color:var(--teal);cursor:pointer;">View full map →</div>
+        </div>
+      </div>
+
+      <!-- PROJECT LIST -->
+      <div class="card" style="padding:16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div class="card-title">RTA Next Projects</div>
+          <div style="font-size:11px;color:var(--midgray);" id="proj-showing">Showing 5 of 31</div>
+        </div>
+        <div class="project-search">
+          <i class="ti ti-search" style="font-size:14px;color:var(--midgray);" aria-hidden="true"></i>
+          <input type="text" placeholder="Search by road name, district, or project type..." oninput="searchProjects(this.value)" />
+        </div>
+        <div id="projectList"></div>
+        <div style="text-align:center;margin-top:8px;">
+          <button onclick="sendPrompt('Show me all 31 RTA Next projects sorted by construction start date')" style="background:transparent;border:1px solid var(--lightgray);border-radius:6px;padding:7px 16px;font-size:12px;color:var(--teal);cursor:pointer;">View all 31 projects ↗</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- SPEND TRACKER -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><i class="ti ti-chart-pie" style="vertical-align:-2px;margin-right:4px;" aria-hidden="true"></i>Plan Spending</div>
+          <div class="card-badge">Live Data</div>
+        </div>
+        <div class="spend-big">$412M</div>
+        <div class="spend-sub">of $2.67B committed — Period 1 (2026–2031)</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-label"><span>Roadway</span><span>$218M</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:52%;background:var(--teal);"></div></div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-label"><span>Transit</span><span>$94M</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:22%;background:var(--mint);"></div></div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-label"><span>Safety / Bike / Ped</span><span>$62M</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:15%;background:var(--gold);"></div></div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-label"><span>Wildlife Crossings</span><span>$38M</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:9%;background:var(--midgray);"></div></div>
+        </div>
+        <div class="spend-grid">
+          <div class="spend-stat"><div class="spend-stat-num">31</div><div class="spend-stat-lbl">Roadway projects</div></div>
+          <div class="spend-stat"><div class="spend-stat-num">5</div><div class="spend-stat-lbl">Interchanges</div></div>
+          <div class="spend-stat"><div class="spend-stat-num">1,052</div><div class="spend-stat-lbl">Prior completions</div></div>
+          <div class="spend-stat"><div class="spend-stat-num">Q2 '26</div><div class="spend-stat-lbl">Last updated</div></div>
+        </div>
+        <div style="margin-top:10px;text-align:center;">
+          <button onclick="sendPrompt('Show me a detailed breakdown of RTA Next spending by project type and fiscal year')" style="width:100%;background:transparent;border:1px solid var(--lightgray);border-radius:6px;padding:7px;font-size:12px;color:var(--teal);cursor:pointer;">Full financial report ↗</button>
+        </div>
+      </div>
+
+      <!-- CART MEETINGS -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><i class="ti ti-calendar-event" style="vertical-align:-2px;margin-right:4px;" aria-hidden="true"></i>CART Meetings</div>
+          <div style="font-size:11px;color:var(--teal);cursor:pointer;">View all →</div>
+        </div>
+        <div style="background:#E8F4FD;border:1px solid #B5D4F4;border-radius:6px;padding:10px 12px;margin-bottom:10px;">
+          <div style="font-size:12px;font-weight:700;color:#0A4A73;">Next: July 15, 2026</div>
+          <div style="font-size:11px;color:#185FA5;margin-top:2px;">2:00 PM · Pima County Admin Bldg, Rm 11</div>
+          <div style="display:flex;gap:6px;margin-top:8px;">
+            <button style="background:#185FA5;color:#fff;border:none;padding:5px 10px;border-radius:4px;font-size:11px;font-weight:600;cursor:pointer;">Agenda</button>
+            <button style="background:transparent;border:1px solid #B5D4F4;color:#185FA5;padding:5px 10px;border-radius:4px;font-size:11px;cursor:pointer;">Watch Live</button>
+            <button style="background:transparent;border:1px solid #B5D4F4;color:#185FA5;padding:5px 10px;border-radius:4px;font-size:11px;cursor:pointer;">Comment</button>
+          </div>
+        </div>
+        <div class="alert-item">
+          <div class="alert-icon meeting"><i class="ti ti-video" aria-hidden="true"></i></div>
+          <div>
+            <div class="alert-text">April 8 meeting recording + AI summary now available</div>
+            <div class="alert-time">Posted June 10, 2026</div>
+          </div>
+        </div>
+        <div class="alert-item">
+          <div class="alert-icon update"><i class="ti ti-file-text" aria-hidden="true"></i></div>
+          <div>
+            <div class="alert-text">CART Q1 2026 Oversight Report published</div>
+            <div class="alert-time">Posted May 2, 2026</div>
+          </div>
+        </div>
+        <div class="alert-item">
+          <div class="alert-icon comment"><i class="ti ti-message" aria-hidden="true"></i></div>
+          <div>
+            <div class="alert-text">Public comment period open: Houghton Rd Design Phase</div>
+            <div class="alert-time">Closes July 1, 2026</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI ASSISTANT TEASER -->
+      <div class="card" style="background:var(--navy);border-color:var(--teal);">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <div style="width:28px;height:28px;background:var(--teal);border-radius:6px;display:flex;align-items:center;justify-content:center;">
+            <i class="ti ti-sparkles" style="color:#fff;font-size:14px;" aria-hidden="true"></i>
+          </div>
+          <div style="color:var(--gold);font-size:13px;font-weight:700;">Ask RTA Assistant</div>
+        </div>
+        <div style="color:var(--lightgray);font-size:12px;margin-bottom:10px;">Get plain-language answers about any RTA Next project, timeline, or spending data.</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <button onclick="sendPrompt('What RTA Next projects are happening near Speedway Blvd in 2026?')" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:var(--lightgray);padding:7px 10px;border-radius:6px;font-size:11px;text-align:left;cursor:pointer;">What's happening on Speedway? ↗</button>
+          <button onclick="sendPrompt('How much of the RTA Next budget has been spent so far, broken down by project type?')" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:var(--lightgray);padding:7px 10px;border-radius:6px;font-size:11px;text-align:left;cursor:pointer;">How is the money being spent? ↗</button>
+          <button onclick="sendPrompt('When is the next CART meeting and how can I submit public comment?')" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:var(--lightgray);padding:7px 10px;border-radius:6px;font-size:11px;text-align:left;cursor:pointer;">How do I share my feedback? ↗</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SUBSCRIBE BAR -->
+  <div class="subscribe-bar" id="commentSection">
+    <div>
+      <div class="subscribe-text"><i class="ti ti-bell" style="vertical-align:-2px;margin-right:6px;" aria-hidden="true"></i>Get project alerts for your neighborhood</div>
+      <div class="subscribe-sub">Choose road corridors or zip codes — we'll notify you when projects update</div>
+    </div>
+    <div class="subscribe-input-wrap">
+      <input class="subscribe-input" type="email" placeholder="your@email.com" />
+      <button class="btn-sub">Sign Up</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="background:var(--navy);padding:20px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+    <div style="color:var(--lightgray);font-size:11px;">© 2026 Regional Transportation Authority of Pima County · <a href="#" style="color:var(--teal);">Title VI Policy</a> · <a href="#" style="color:var(--teal);">Accessibility</a> · <a href="#" style="color:var(--teal);">Public Records</a></div>
+    <div style="display:flex;gap:12px;align-items:center;">
+      <div style="color:var(--midgray);font-size:10px;">Data sourced from Pima County ArcGIS · Last sync: June 16, 2026 9:04 AM</div>
+      <div style="background:var(--mint);color:var(--navy);font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px;letter-spacing:1px;">LIVE</div>
+    </div>
+  </div>
+
+  <!-- PROJECT DRAWER OVERLAY -->
+  <div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+
+  <!-- PROJECT DETAIL DRAWER -->
+  <div class="drawer" id="drawer">
+    <div class="drawer-header">
+      <div class="drawer-back" onclick="closeDrawer()"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back to map</div>
+      <div class="drawer-title" id="drawerTitle">Speedway Blvd Widening</div>
+      <div class="drawer-sub" id="drawerSub">Oracle Rd to Craycroft Rd · City of Tucson</div>
+      <div style="margin-top:10px;display:flex;gap:6px;">
+        <div class="status-pill status-active" id="drawerStatus">Under Construction</div>
+        <div style="background:rgba(255,255,255,0.1);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;" id="drawerBudget">$28.4M</div>
+      </div>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <div class="drawer-section-title">Project Timeline</div>
+        <div class="timeline-step">
+          <div class="timeline-dot done"></div>
+          <div class="timeline-content"><div class="timeline-label">Environmental Review</div><div class="timeline-date">Completed Feb 2024</div></div>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-dot done"></div>
+          <div class="timeline-content"><div class="timeline-label">Design & Engineering</div><div class="timeline-date">Completed Nov 2024</div></div>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-dot active"></div>
+          <div class="timeline-content"><div class="timeline-label" style="color:var(--teal);">🔨 Construction Underway</div><div class="timeline-date">Started March 2025 · Est. complete Q3 2026</div></div>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-dot future"></div>
+          <div class="timeline-content"><div class="timeline-label" style="color:var(--midgray);">Project Closeout</div><div class="timeline-date">Pending</div></div>
+        </div>
+      </div>
+      <div class="drawer-section">
+        <div class="drawer-section-title">Construction Impacts</div>
+        <div class="disruption-box">
+          <strong>⚠ Lane Closures Active</strong>
+          Eastbound lanes reduced to 1 lane from Oracle to Country Club Rd through July 2026. Expect 10–15 min delays during peak hours.
+        </div>
+        <div class="disruption-box" style="background:#FEF9E7;border-color:#E6B800;color:#6B5900;">
+          <strong>🚌 Bus Route Changes</strong>
+          Sun Tran Route 6 detour via Glenn St through construction zone. Temporary stops added at Dodge & Speedway.
+        </div>
+      </div>
+      <div class="drawer-section">
+        <div class="drawer-section-title">What This Project Delivers</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <div style="background:var(--offwhite);border-radius:6px;padding:8px;font-size:11px;"><strong style="display:block;color:var(--teal);">6 lanes</strong>Widened from 4 lanes with dedicated bike lanes</div>
+          <div style="background:var(--offwhite);border-radius:6px;padding:8px;font-size:11px;"><strong style="display:block;color:var(--teal);">Sidewalks</strong>ADA-compliant both sides, full corridor</div>
+          <div style="background:var(--offwhite);border-radius:6px;padding:8px;font-size:11px;"><strong style="display:block;color:var(--teal);">Bus pullouts</strong>4 new transit facilities improving reliability</div>
+          <div style="background:var(--offwhite);border-radius:6px;padding:8px;font-size:11px;"><strong style="display:block;color:var(--teal);">Public art</strong>Local artist installations at 3 intersections</div>
+        </div>
+      </div>
+      <div class="drawer-section" id="commentSection2">
+        <div class="drawer-section-title">Public Comment</div>
+        <div class="comment-box">
+          <div style="font-size:12px;color:var(--navy);font-weight:600;">Share your experience with this project</div>
+          <div style="font-size:11px;color:var(--midgray);margin-top:2px;">Comments are reviewed by RTA staff and may inform project decisions.</div>
+          <textarea class="comment-input" rows="3" placeholder="e.g. The lane closure at Country Club Rd is causing major backups at 8am..."></textarea>
+          <button class="btn-submit">Submit Comment</button>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:16px;">
+        <button onclick="sendPrompt('Tell me more about the Speedway Blvd widening project — budget, contractor, and what it will look like when complete')" style="width:100%;background:var(--navy);color:#fff;border:none;border-radius:6px;padding:10px;font-size:12px;font-weight:600;cursor:pointer;">Ask RTA Assistant about this project ↗</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI FAB -->
+  <div class="fab" onclick="sendPrompt('I want to ask about an RTA Next project near me. How do I find it on the dashboard?')" title="Ask RTA Assistant">
+    <i class="ti ti-sparkles" aria-hidden="true"></i>
+  </div>
+  <div class="fab-tooltip">Ask RTA Assistant</div>
+
+</div>
+
+<script>
+const projects = [
+  { id:'speedway', name:'Speedway Blvd Widening', status:'active', statusLabel:'Under Construction', district:'City of Tucson', budget:'$28.4M', pct:68, period:'Period 1' },
+  { id:'22nd', name:'22nd Street Bridge Replacement', status:'active', statusLabel:'Under Construction', district:'City of Tucson', budget:'$14.2M', pct:40, period:'Period 1' },
+  { id:'houghton', name:'Houghton Rd Widening', status:'design', statusLabel:'In Design', district:'Pima County', budget:'$42.1M', pct:25, period:'Period 1' },
+  { id:'ajo', name:'Ajo Way Improvements', status:'planned', statusLabel:'Planned', district:'Pima County', budget:'$19.8M', pct:5, period:'Period 2' },
+  { id:'silverbell', name:'Silverbell Road Phase 3', status:'planned', statusLabel:'Planned', district:'City of Tucson', budget:'$31.5M', pct:8, period:'Period 2' },
+];
+
+const statusClass = { active:'status-active', design:'status-design', planned:'status-planned', complete:'status-complete' };
+const barColor = { active:'var(--warn)', design:'#185FA5', planned:'var(--midgray)', complete:'var(--mint)' };
+
+function renderProjects(list) {
+  const el = document.getElementById('projectList');
+  el.innerHTML = list.map(p => `
+    <div class="project-item" onclick="openDrawer('${p.id}')" id="pi-${p.id}">
+      <div class="project-top">
+        <div class="project-name">${p.name}</div>
+        <div class="status-pill ${statusClass[p.status]}">${p.statusLabel}</div>
+      </div>
+      <div class="project-meta">
+        <span><i class="ti ti-map-pin" aria-hidden="true"></i>${p.district}</span>
+        <span><i class="ti ti-currency-dollar" aria-hidden="true"></i>${p.budget}</span>
+        <span><i class="ti ti-calendar" aria-hidden="true"></i>${p.period}</span>
+      </div>
+      <div class="project-progress">
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--midgray);margin-bottom:3px;">
+          <span>Progress</span><span>${p.pct}%</span>
+        </div>
+        <div class="proj-bar"><div class="proj-fill" style="width:${p.pct}%;background:${barColor[p.status]};"></div></div>
+      </div>
+    </div>
+  `).join('');
+}
+renderProjects(projects);
+
+function searchProjects(q) {
+  const filtered = projects.filter(p => p.name.toLowerCase().includes(q.toLowerCase()) || p.district.toLowerCase().includes(q.toLowerCase()));
+  renderProjects(filtered);
+  document.getElementById('proj-showing').textContent = `Showing ${filtered.length} of 31`;
+}
+
+const drawerData = {
+  speedway: { title:'Speedway Blvd Widening', sub:'Oracle Rd to Craycroft Rd · City of Tucson', status:'Under Construction', budget:'$28.4M' },
+  '22nd': { title:'22nd Street Bridge Replacement', sub:'Kino Pkwy to Tucson Blvd · City of Tucson', status:'Under Construction', budget:'$14.2M' },
+  houghton: { title:'Houghton Rd Widening', sub:'Golf Links to Irvington Rd · Pima County', status:'In Design', budget:'$42.1M' },
+  ajo: { title:'Ajo Way Improvements', sub:'12th Ave to Mission Rd · Pima County', status:'Planned', budget:'$19.8M' },
+  silverbell: { title:'Silverbell Road Phase 3', sub:'El Camino del Cerro to Ina Rd · City of Tucson', status:'Complete', budget:'$31.5M' },
+};
+
+function openDrawer(id) {
+  const d = drawerData[id] || drawerData.speedway;
+  document.getElementById('drawerTitle').textContent = d.title;
+  document.getElementById('drawerSub').textContent = d.sub;
+  document.getElementById('drawerStatus').textContent = d.status;
+  document.getElementById('drawerBudget').textContent = d.budget;
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('overlay').classList.add('show');
+}
+function closeDrawer() {
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+function setPersona(el, persona) {
+  document.querySelectorAll('.persona-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  const ctx = document.getElementById('persona-context');
+  const msg = document.getElementById('persona-msg');
+  const messages = {
+    all: null,
+    commuter: '📍 Showing projects near residential neighborhoods. Highlights: lane closures, sidewalk improvements, and public comment opportunities near you.',
+    cart: '📊 CART Member view: financial data, audit reports, and project delivery metrics are prioritized. Next meeting: July 15.',
+    spanish: '🌐 Vista en Español disponible. Mostrando proyectos de transporte público y mejoras de aceras para la comunidad hispanohablante.',
+    biz: '🏪 Business view: showing advance construction timelines, detour maps, and the Business Assistance Program for impacted businesses.'
+  };
+  if (messages[persona]) {
+    ctx.style.display = 'flex';
+    msg.textContent = messages[persona];
+  } else {
+    ctx.style.display = 'none';
+  }
+}
+
+function filterMap(el, type) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  const pins = document.querySelectorAll('.map-pin');
+  pins.forEach(pin => {
+    const dot = pin.querySelector('.pin-dot');
+    if (type === 'all') { pin.style.opacity = '1'; }
+    else if (type === 'active') { pin.style.opacity = dot.classList.contains('pin-active') ? '1' : '0.25'; }
+    else if (type === 'construction') { pin.style.opacity = dot.classList.contains('pin-construction') ? '1' : '0.25'; }
+    else if (type === 'design') { pin.style.opacity = dot.classList.contains('pin-design') ? '1' : '0.25'; }
+    else if (type === 'planned') { pin.style.opacity = dot.classList.contains('pin-planned') ? '1' : '0.25'; }
+    else if (type === 'complete') { pin.style.opacity = dot.classList.contains('pin-complete') ? '1' : '0.25'; }
+  });
+}
+</script>
